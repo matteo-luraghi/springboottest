@@ -20,7 +20,7 @@ class WebSecurityConfig {
   @Bean
   SecurityFilterChain securityFilterChain(HttpSecurity http) {
     http.authorizeHttpRequests(
-        (requests) -> requests.requestMatchers("/", "/home").permitAll().anyRequest().authenticated())
+        (requests) -> requests.requestMatchers("/", "/home", "/api/*").permitAll().anyRequest().authenticated())
         .formLogin((form) -> form.loginPage("/login").permitAll()).logout(LogoutConfigurer::permitAll);
 
     return http.build();
